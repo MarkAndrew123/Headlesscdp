@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meet-bot-deployment
+  labels:
+    app: meet-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: meet-bot
+  template:
+    metadata:
+      labels:
+        app: meet-bot
+    spec:
+      containers:
+      - name: meet-bot
+        image: us-central1-docker.pkg.dev/project-63db6296-1d16-4bf8-8e8/meet-bot-repo/meet-bot:latest
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        volumeMounts:
+        - name: dshm
+          mountPath: /dev/shm
+      volumes:
+      - name: dshm
+        emptyDir:
+          medium: Memory
+          sizeLimit: "1Gi"
